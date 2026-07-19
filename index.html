@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Итбалықтар / Тюлени / Seals - Саяси Қозғалысы</title>
+    <style>
+        :root {
+            --primary-blue: #0A2540;
+            --eco-green: #00D4B2;
+            --text-light: #F4F6F8;
+            --text-dark: #2D3748;
+            --accent-blue: #635BFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 37, 64, 0.95);
+            backdrop-filter: blur(8px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .logo-svg {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-text-brading {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo-text-brading span {
+            color: var(--eco-green);
+        }
+
+        .lang-switch button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            margin-left: 15px;
+            font-size: 14px;
+            opacity: 0.5;
+            transition: 0.3s;
+            font-weight: 700;
+        }
+
+        .lang-switch button:hover, .lang-switch button.active {
+            color: var(--eco-green);
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 5% 100px 5%; 
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-logo-svg {
+            width: 240px;
+            height: auto;
+            margin-bottom: 35px;
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,0.4));
+        }
+
+        .svg-bg { fill: #FFFFFF; }
+        .svg-stroke { stroke: #0A2540; fill: none; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+        .svg-eye { fill: #0A2540; }
+        .svg-nose { fill: #0A2540; }
+        .svg-rose-petal { fill: #FFD700; stroke: #0A2540; stroke-width: 10; stroke-linejoin: round; }
+        .svg-rose-stem { fill: none; stroke: #00D4B2; stroke-width: 10; stroke-linecap: round; }
+
+        .badge {
+            background: rgba(0, 212, 178, 0.1);
+            color: var(--eco-green);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0, 212, 178, 0.2);
+        }
+
+        h1 {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        h1 span {
+            color: var(--eco-green);
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #A0AEC0;
+            margin-bottom: 45px;
+            max-width: 750px;
+        }
+
+        .cta-btn {
+            background-color: var(--eco-green);
+            color: var(--primary-blue);
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 212, 178, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 178, 0.5);
+        }
+
+        /* Pillars / Идеология */
+        .pillars {
+            background-color: #fff;
+            color: var(--text-dark);
+            padding: 100px 5%;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            color: var(--primary-blue);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #F8FAFC;
+            padding: 45px;
+            border-radius: 16px;
+            border: 1px solid #E2E8F0;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-color: var(--eco-green);
+        }
+
+        .card-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--primary-blue);
+        }
+
+        .card p {
+            color: #4A5568;
+            font-size: 16px;
+        }
+
+        /* Form Section */
+        .join-section {
+            padding: 100px 5%;
+            background-color: #F8FAFC;
+            color: var(--text-dark);
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .form-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+            background-color: #F8FAFC;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--accent-blue);
+            outline: none;
+            background-color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: #fff;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:disabled {
+            background-color: #A0AEC0;
+            cursor: not-allowed;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: var(--accent-blue);
+            transform: translateY(-1px);
+        }
+
+        footer {
+            background-color: var(--primary-blue);
+            padding: 40px 5%;
+            text-align: center;
+            font-size: 14px;
+            color: #A0AEC0;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            .hero { padding: 140px 5% 60px 5%; }
+            .hero-logo-svg { width: 180px; }
+            .card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <a href="#" class="logo-container">
+            <svg class="logo-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="250" cy="250" r="220" class="svg-bg" fill="#fff"/>
+                <circle cx="250" cy="250" r="200" class="svg-stroke"/>
+                <circle cx="180" cy="200" r="20" class="svg-eye"/>
+                <circle cx="320" cy="200" r="20" class="svg-eye"/>
+                <path d="M210 260c0-10 15-20 40-20s40 10 40 20-15 30-40 30-40-20-40-30z" class="svg-nose"/>
+                <path d="M190 280c20 20 40 20 60 0M250 280c20 20 40 20 60 0" class="svg-stroke" stroke-width="8"/>
+                <path d="M140 250h-40M135 270l-35 10M145 230l-35-10M360 250h40M365 270l35 10M355 230l35-10" class="svg-stroke" stroke-width="6"/>
+                <path d="M300 360c30-10 60-5 80 20s15 50-10 60-60-20-70-40l-20-20" class="svg-stroke"/>
+                <path d="M340 330c-10-15 5-30 20-35s30 5 30 20-15 25-30 20" class="svg-rose-petal"/>
+                <path d="M370 360c10-10 25-5 30 10s-5 25-20 20" class="svg-rose-petal"/>
+                <path d="M350 335l15 30" class="svg-rose-stem"/>
+            </svg>
+            <div class="logo-text-brading">ITBALYQTAR<span>.</span></div>
+        </a>
+        <div class="lang-switch">
+            <button id="lang-ru" class="active" onclick="changeLang('ru')">RU</button>
+            <button id="lang-kz" onclick="changeLang('kz')">KZ</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран -->
+        <section class="hero">
+            <svg class="hero-logo-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="250" cy="250" r="220" class="svg-bg" fill="#fff"/>
+                <circle cx="250" cy="250" r="200" class="svg-stroke"/>
+                <circle cx="180" cy="200" r="20" class="svg-eye"/>
+                <circle cx="320" cy="200" r="20" class="svg-eye"/>
+                <path d="M210 260c0-10 15-20 40-20s40 10 40 20-15 30-40 30-40-20-40-30z" class="svg-nose"/>
+                <path d="M190 280c20 20 40 20 60 0M250 280c20 20 40 20 60 0" class="svg-stroke" stroke-width="8"/>
+                <path d="M140 250h-40M135 270l-35 10M145 230l-35-10M360 250h40M365 270l35 10M355 230l35-10" class="svg-stroke" stroke-width="6"/>
+                <path d="M300 360c30-10 60-5 80 20s15 50-10 60-60-20-70-40l-20-20" class="svg-stroke"/>
+                <path d="M340 330c-10-15 5-30 20-35s30 5 30 20-15 25-30 20" class="svg-rose-petal"/>
+                <path d="M370 360c10-10 25-5 30 10s-5 25-20 20" class="svg-rose-petal"/>
+                <path d="M350 335l15 30" class="svg-rose-stem"/>
+            </svg>
+
+            <div class="badge" id="t-badge">Будущее Казахстана строится сегодня</div>
+            <h1 id="t-h1">Казахстану нужно дыхание свободы и <span>чистый Каспий</span></h1>
+            <p id="t-hero-p">Мы — «Итбалықтар» (Seals). Первое общественно-политическое движение, объединяющее социал-либерализм и глубокий экологизм. Мы защищаем права людей, свободу бизнеса и уникальную природу нашей страны.</p>
+            <a href="#join" class="cta-btn" id="t-cta-btn">Стать соратником</a>
+        </section>
+
+        <!-- Принципы -->
+        <section class="pillars">
+            <h2 class="section-title" id="t-section-title">Наши главные принципы</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">💧</div>
+                    <h3 id="t-card1-h3">Экологизм</h3>
+                    <p id="t-card1-p">Спасение Каспийского тюленя, жесткий аудит водных ресурсов и планомерный переход на зеленую энергетику в промышленных моногородах РК.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3 id="t-card2-h3">Социал-Либерализм</h3>
+                    <p id="t-card2-p">Равенство стартовых возможностей для каждого молодого гражданина, качественное образование будущего и сильная адресная поддержка.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3 id="t-card3-h3">Свободная Экономика</h3>
+                    <p id="t-card3-p">Демонополизация рынка, развитие IT-сектора как альтернативы нефти и максимальное снижение давления на малый и средний бизнес.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Анкета -->
+        <section class="join-section" id="join">
+            <div class="form-container">
+                <h2 style="text-align: center; margin-bottom: 15px; font-size: 28px; color: var(--primary-blue);" id="t-form-title">Войти в Оргкомитет</h2>
+                <p style="text-align: center; color: #718096; margin-bottom: 40px; font-size: 16px;" id="t-form-p">Нам нужны совершеннолетние юристы, экономисты, экологи и координаторы во всех регионах Казахстана. Заполните анкету сторонника.</p>
+                
+                <form id="partyForm">
+                    <div class="form-group">
+                        <label for="name" id="t-label-name">Ваше имя и фамилия</label>
+                        <input type="text" id="name" required placeholder="Иван Иванов">
+                    </div>
+                    <div class="form-group">
+                        <label for="city" id="t-label-city">Город / Регион</label>
+                        <input type="text" id="city" required placeholder="Актау, Алматы, Атырау, Астана...">
+                    </div>
+                    <div class="form-group">
+                        <label for="role" id="t-label-role">Ваша специализация / Чем готовы помочь?</label>
+                        <select id="role">
+                            <!-- Заполняется динамически -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact" id="t-label-contact">Telegram или Телефон для связи</label>
+                        <input type="text" id="contact" required placeholder="@username или +7...">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" id="t-label-message">Ваши мысли / Почему вы с нами? (необязательно)</label>
+                        <textarea id="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="submit-btn">Присоединиться к команде</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p id="t-footer">© 2026 Политикалық қозғалысы "Итбалықтар / Тюлени / Seals". Барлық құқықтар қорғалған.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            ru: {
+                badge: "Будущее Казахстана строится сегодня",
+                h1: "Казахстану нужно дыхание свободы и <span>чистый Каспий</span>",
+                heroP: "Мы - «Итбалықтар» (Seals). Первое общественно-политическое движение, объединяющее социал-либерализм и глубокий экологизм. Мы защищаем права людей, свободу бизнеса и уникальную природу нашей страны.",
+                ctaBtn: "Стать соратником",
+                sectionTitle: "Наши главные принципы",
+                card1H3: "Экологизм",
+                card1P: "Спасение Каспийского тюленя, жесткий аудит водных ресурсов и планомерный переход на зеленую энергетику в промышленных моногородах РК.",
+                card2H3: "Социал-Либерализм",
+                card2P: "Равенство стартовых возможностей для каждого молодого гражданина, качественное образование будущего и сильная адресная поддержка.",
+                card3H3: "Свободная Экономика",
+                card3P: "Демонополизация рынка, развитие IT-сектора как альтернативы нефти и максимальное снижение давления на малый и средний бизнес.",
+                formTitle: "Войти в Оргкомитет",
+                formP: "Нам нужны совершеннолетние юристы, экономисты, экологи и координаторы во всех регионах Казахстана. Заполните анкету сторонника.",
+                labelName: "Ваше имя и фамилия",
+                labelCity: "Город / Регион",
+                labelRole: "Ваша специализация / Чем готовы помочь?",
+                labelContact: "Telegram или Телефон для связи",
+                labelMessage: "Ваши мысли / Почему вы с нами? (необязательно)",
+                submitBtn: "Присоединиться к команде",
+                submitLoading: "Отправка...",
+                footer: '© 2026 Политикалық қозғалысы "Итбалықтар / Тюлени / Seals". Барлық құқықтар қорғалған.',
+                alertSuccess: 'Рахмет! Ваша анкета успешно отправлена напрямую в закрытый чат оргкомитета движения.',
+                alertError: 'Произошла ошибка при отправке. Пожалуйста, убедитесь, что бот назначен администратором чата.',
+                roles: [
+                    { value: "Юриспруденция и закон", text: "Юриспруденция и закон (для Минюста)" },
+                    { value: "Экология и экспертиза", text: "Экология и научная экспертиза" },
+                    { value: "Медиа, маркетинг и IT", text: "Медиа, маркетинг, дизайн, IT" },
+                    { value: "Предпринимательство", text: "Предпринимательство и поддержка" },
+                    { value: "Волонтерство", text: "Региональное развитие и волонтерство" }
+                ],
+                msgPlaceholder: "Напишите, почему вы разделяете взгляды «Итбалықтар»?"
+            },
+            kz: {
+                badge: "Қазақстанның болашағы бүгін құрылуда",
+                h1: "Қазақстанға бостандық тынысы мен <span>таза Каспий</span> керек",
+                heroP: "Бiз - «Итбалықтар» (Seals). Социал-либерализм мен терең экологизмді біріктіретін алғашқы қоғамдық-саяси қозғалыспыз. Біз адам құқықтарын, бизнес бостандығын және еліміздің бірегей табиғатын қорғаймыз.",
+                ctaBtn: "Жақтас болу",
+                sectionTitle: "Біздің негізгі ұстанымдарымыз",
+                card1H3: "Экологизм",
+                card1P: "Каспий итбалығын құтқару, су ресурстарына қатаң аудит жүргізу және ҚР өндірістік моноқалаларында жасыл энергетикаға кезең-кезеңімен көшу.",
+                card2H3: "Социал-Либерализм",
+                card2P: "Әрбір жас азамат үшін тең бастапқы мүмкіндіктер, болашақтың сапалы білімі және күшті атаулы әлеуметтік қолдау.",
+                card3H3: "Еркін Экономика",
+                card3P: "Нарықты монополиясыздандыру, мұнайға балама ретінде IT-секторды дамыту және шағын және орта бизнеске әкімшілік қысымды барынша азайту.",
+                formTitle: "Ұйымдастыру комитетіне кіру",
+                formP: "Бізге Қазақстанның барлық аймақтарында кәмелетке толған заңгерлер, экономистер, экологтар және үйлестірушілер қажет. Жақтас сауалнамасын толтырыңыз.",
+                labelName: "Сіздің атыңыз бен жөніңіз",
+                labelCity: "Қала / Аймақ",
+                labelRole: "Сіздің мамандығыңыз / Қалай көмектесе аласыз?",
+                labelContact: "Байланыс үшін Telegram немесе Телефон",
+                labelMessage: "Сіздің ойларыңыз / Неліктен бізбен біргесіз? (міндетті емес)",
+                submitBtn: "Командаға қосылу",
+                submitLoading: "Жіберілуде...",
+                footer: '© 2026 "Итбалықтар / Тюлени / Seals" саяси қозғалысы. Барлық құқықтар қорғалған.',
+                alertSuccess: 'Рахмет! Сіздің сауалнамаңыз қозғалыстың ұйымдастыру комитетінің жабық чатына тікелей сәтті жіберілді.',
+                alertError: 'Жіберу кезінде қате кетті. Боттың чат әкімшілеріне қосылғанын тексеріңіз.',
+                roles: [
+                    { value: "Юриспруденция и закон", text: "Заңнама және заң (Әділет министрлігі үшін)" },
+                    { value: "Экология и экспертиза", text: "Экология және ғылыми сараптама" },
+                    { value: "Медиа, маркетинг и IT", text: "Медиа, маркетинг, дизайн, IT" },
+                    { value: "Предпринимательство", text: "Кәсіпкерлік және қолдау" },
+                    { value: "Волонтерство", text: "Аймақтық дамыту және волонтерлік" }
+                ],
+                msgPlaceholder: "Неліктен «Итбалықтар» көзқарасын қолдайтыныңызды жазыңыз?"
+            }
+        };
+
+        let currentLang = 'ru';
+
+        function changeLang(lang) {
+            currentLang = lang;
+            document.getElementById('lang-ru').classList.toggle('active', lang === 'ru');
+            document.getElementById('lang-kz').classList.toggle('active', lang === 'kz');
+
+            document.getElementById('t-badge').innerText = translations[lang].badge;
+            document.getElementById('t-h1').innerHTML = translations[lang].h1;
+            document.getElementById('t-hero-p').innerText = translations[lang].heroP;
+            document.getElementById('t-cta-btn').innerText = translations[lang].ctaBtn;
+            document.getElementById('t-section-title').innerText = translations[lang].sectionTitle;
+            document.getElementById('t-card1-h3').innerText = translations[lang].card1H3;
+            document.getElementById('t-card1-p').innerText = translations[lang].card1P;
+            document.getElementById('t-card2-h3').innerText = translations[lang].card2H3;
+            document.getElementById('t-card2-p').innerText = translations[lang].card2P;
+            document.getElementById('t-card3-h3').innerText = translations[lang].card3H3;
+            document.getElementById('t-card3-p').innerText = translations[lang].card3P;
+            document.getElementById('t-form-title').innerText = translations[lang].formTitle;
+            document.getElementById('t-form-p').innerText = translations[lang].formP;
+            document.getElementById('t-label-name').innerText = translations[lang].labelName;
+            document.getElementById('t-label-city').innerText = translations[lang].labelCity;
+            document.getElementById('t-label-role').innerText = translations[lang].labelRole;
+            document.getElementById('t-label-contact').innerText = translations[lang].labelContact;
+            document.getElementById('t-label-message').innerText = translations[lang].labelMessage;
+            document.getElementById('submitBtn').innerText = translations[lang].submitBtn;
+            document.getElementById('t-footer').innerText = translations[lang].footer;
+            document.getElementById('message').placeholder = translations[lang].msgPlaceholder;
+
+            const roleSelect = document.getElementById('role');
+            roleSelect.innerHTML = '';
+            translations[lang].roles.forEach(role => {
+                const option = document.createElement('option');
+                option.value = role.value;
+                option.text = role.text;
+                roleSelect.appendChild(option);
+            });
+        }
+
+        window.onload = function() {
+            changeLang('ru');
+        };
+
+        // ТОЧНЫЕ НАСТРОЙКИ СВЯЗИ С TELEGRAM ВАШЕЙ ГРУППЫ
+        const BOT_TOKEN = '8886713244:AAHuxsXAhKM57aOdUiTLOZqeW1R2FkefLyM';
+        const CHAT_ID = '-1003979118443'; 
+
+        document.getElementById('partyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = translations[currentLang].submitLoading;
+
+            const name = document.getElementById('name').value;
+            const city = document.getElementById('city').value;
+            const role = document.getElementById('role').value;
+            const contact = document.getElementById('contact').value;
+            const message = document.getElementById('message').value || 'Не указано / Көрсетілмеген';
+
+            const text = `🦭 *Жаңа сауалнама / Новая анкета!*\n\n` +
+                         `👤 *Имя / Аты:* ${name}\n` +
+                         `📍 *Город / Қала:* ${city}\n` +
+                         `💼 *Специализация:* ${role}\n` +
+                         `📞 *Связь / Байланыс:* ${contact}\n` +
+                         `💬 *Мысли / Ойлар:* ${message}`;
+
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: text,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(async response => {
+                if (response.ok) {
+                    alert(translations[currentLang].alertSuccess);
+                    document.getElementById('partyForm').reset();
+                } else {
+                    const errorData = await response.json();
+                    console.error('Telegram Error:', errorData);
+                    alert(translations[currentLang].alertError + ` (Код: ${response.status})`);
+                }
+            })
+            .catch(error => {
+                console.error('Network Error:', error);
+                alert('Байланыс қатесі. Проверьте интернет.');
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = translations[currentLang].submitBtn;
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
